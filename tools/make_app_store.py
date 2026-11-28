@@ -2,7 +2,7 @@
 
 Usage: make_app_store.py RAW_DIR OUT_DIR DEVICE [LANG]
   RAW_DIR  shots made by tools/store_screens_test.dart for that device
-  DEVICE   iphone (6.9 inch, 1320x2868) or ipad (13 inch, 2064x2752)
+  DEVICE   iphone (6.3 inch, 1206x2622) or ipad (13 inch, 2064x2752)
 Fonts come from FONTS_DIR (Kanit-SemiBold.ttf, NotoSans-Regular.ttf).
 """
 import os
@@ -15,7 +15,7 @@ F = os.environ.get('FONTS_DIR', '/home/claude/fonts') + '/'
 os.makedirs(OUT, exist_ok=True)
 
 # Portrait size in pixels; landscape shots swap it.
-SIZES = {'iphone': (1320, 2868), 'ipad': (2064, 2752)}
+SIZES = {'iphone': (1206, 2622), 'ipad': (2064, 2752)}
 PW, PH = SIZES[DEVICE]
 
 CAPTIONS = {

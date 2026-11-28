@@ -1,5 +1,5 @@
 name: App Store screenshots
-# Renders real app screens at iPhone 6.9" and iPad 13" sizes, adds captions,
+# Renders real app screens at iPhone 6.3" and iPad 13" sizes, adds captions,
 # and keeps the results on the "store-screens" branch.
 on:
   push:
@@ -34,7 +34,7 @@ jobs:
           NO_EXIT: '1'
         run: |
           python3 tools/make_pages.py en
-          for dev in iphone:440:956:3 ipad:1032:1376:2; do
+          for dev in iphone:402:874:3 ipad:1032:1376:2; do
             IFS=: read name w h dpr <<< "$dev"
             mkdir -p "$RUNNER_TEMP/raw_$name"
             OUT_DIR="$RUNNER_TEMP/raw_$name" SCREEN_W=$w SCREEN_H=$h DPR=$dpr \
