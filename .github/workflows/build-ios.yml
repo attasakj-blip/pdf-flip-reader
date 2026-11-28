@@ -73,7 +73,7 @@ jobs:
           python3 -m pip install --quiet --break-system-packages pyjwt cryptography
           python3 tools/asc_check.py "$RUNNER_TEMP/keys/AuthKey.p8" "$KEY_ID" "$ISSUER" com.attasak.pagelume
       # Writes the version and build number for Xcode and installs the pods.
-      - run: flutter build ios --release --config-only --no-codesign --build-number ${{ github.run_number }}
+      - run: flutter build ios --release --config-only --no-codesign --dart-define=REAL_ADS=true --build-number ${{ github.run_number }}
       # Archived unsigned: Xcode's automatic signing would want a development
       # profile, which needs a registered iPhone or iPad (the team has none).
       # The upload step signs it for the App Store instead (cloud signing).

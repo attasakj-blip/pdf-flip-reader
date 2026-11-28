@@ -6,7 +6,7 @@ import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import 'purchases.dart';
 
-/// AdMob ids. The Play Store build (`--dart-define=REAL_ADS=true`) shows real
+/// AdMob ids. The Play Store and App Store (TestFlight) builds (`--dart-define=REAL_ADS=true`) shows real
 /// ads from the Pagelume banner unit. The APKs for installing by hand use
 /// Google's public test unit, so the owner's own phone never shows (or
 /// clicks) real ads, which AdMob forbids.
@@ -14,7 +14,7 @@ class AdIds {
   static const real = bool.fromEnvironment('REAL_ADS');
 
   static String get banner => Platform.isIOS
-      ? 'ca-app-pub-3940256099942544/2934735716'
+      ? (real ? 'ca-app-pub-5301402884438261/5046058401' : 'ca-app-pub-3940256099942544/2934735716')
       : real
       ? 'ca-app-pub-5301402884438261/2788460148'
       : 'ca-app-pub-3940256099942544/6300978111';
