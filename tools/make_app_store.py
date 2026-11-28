@@ -78,7 +78,7 @@ def compose(raw, title, sub, out, landscape):
     c = gradient(W, H).convert('RGBA')
     d = ImageDraw.Draw(c)
     unit = min(W, H) / 1320  # scale text and margins to the canvas
-    top = int((0.25 if landscape else 0.16) * H) if DEVICE == 'iphone' else int(0.19 * H if landscape else 0.15 * H)
+    top = int((0.25 if landscape else 0.16) * H) if DEVICE == 'iphone' else int(0.21 * H if landscape else 0.17 * H)
     d.text((W / 2, top * 0.40), title, font=fit(title, BOLD, int(96 * unit), W - 160 * unit), fill='#FFF3E0', anchor='mm')
     d.text((W / 2, top * 0.72), sub, font=fit(sub, REG, int(54 * unit), W - 160 * unit), fill='#FFCC80', anchor='mm')
     sc = Image.open(os.path.join(RAW, raw)).convert('RGB')
