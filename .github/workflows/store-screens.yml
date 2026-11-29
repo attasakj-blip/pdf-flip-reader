@@ -41,6 +41,9 @@ jobs:
               flutter test tools/store_screens_test.dart
             python3 tools/make_app_store.py "$RUNNER_TEMP/raw_$name" "$RUNNER_TEMP/out" $name en
           done
+          # In-app purchase review screenshot (iPad 13").
+          OUT_DIR="$RUNNER_TEMP/out" SCREEN_W=1032 SCREEN_H=1376 DPR=2 \
+            flutter test tools/paywall_shot_test.dart
       - uses: actions/upload-artifact@v4
         with:
           name: app-store-screens
