@@ -142,7 +142,8 @@ class _LibraryScreenState extends State<LibraryScreen> {
             icon: const Icon(Icons.music_note),
             onPressed: () => showSoundSettings(context, _settings, widget.sounds),
           ),
-          IconButton(tooltip: s.exitApp, icon: const Icon(Icons.power_settings_new), onPressed: Desktop.quit),
+          if (Desktop.canQuit)
+            IconButton(tooltip: s.exitApp, icon: const Icon(Icons.power_settings_new), onPressed: Desktop.quit),
         ],
       ),
       bottomNavigationBar: const Center(heightFactor: 1, child: BannerSlot()),

@@ -20,6 +20,11 @@ class Desktop {
     return dir;
   }
 
+  /// Whether the app offers its own Exit. iOS apps must not close
+  /// themselves (Apple's rules; SystemNavigator does nothing there).
+  /// Settable so the App Store screenshots can show the iOS look.
+  static bool canQuit = !Platform.isIOS;
+
   /// Closes the app. Phones go back to the home screen; Windows closes the
   /// window (SystemNavigator does nothing there).
   static void quit() {

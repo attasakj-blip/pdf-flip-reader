@@ -1915,7 +1915,7 @@ class _ReaderScreenState extends State<ReaderScreen> with TickerProviderStateMix
                 PopupMenuItem(value: 'licenses', child: Text(S.of(context).licenses)),
                 const PopupMenuDivider(),
                 PopupMenuItem(value: 'files', child: Text(S.of(context).otherFile)),
-                PopupMenuItem(value: 'exit', child: Text(S.of(context).exitApp)),
+                if (Desktop.canQuit) PopupMenuItem(value: 'exit', child: Text(S.of(context).exitApp)),
               ],
             ),
           ],

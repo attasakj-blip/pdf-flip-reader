@@ -2,9 +2,11 @@
 import sys
 from PIL import Image, ImageDraw, ImageFont
 LANG = sys.argv[1] if len(sys.argv) > 1 else 'th'
-F = '/home/claude/fonts/'
+import os
+F = os.environ.get('FONTS_DIR', '/home/claude/fonts') + '/'
 W, H = 900, 1270
-OUT = '/home/claude/storekit/pages/' if LANG == 'th' else f'/home/claude/storekit/pages_{LANG}/'
+OUT = os.environ.get('PAGES_DIR') or ('/home/claude/storekit/pages/' if LANG == 'th' else f'/home/claude/storekit/pages_{LANG}/')
+OUT = OUT.rstrip('/') + '/'
 import os; os.makedirs(OUT, exist_ok=True)
 title_f = ImageFont.truetype(F + 'Kanit-SemiBold.ttf', 54, layout_engine=ImageFont.Layout.RAQM)
 head_f = ImageFont.truetype(F + 'Kanit-SemiBold.ttf', 40, layout_engine=ImageFont.Layout.RAQM)

@@ -9,6 +9,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pdf_flip_reader/book_painter.dart';
+import 'package:pdf_flip_reader/desktop.dart';
 import 'package:pdf_flip_reader/flip_sounds.dart';
 import 'package:pdf_flip_reader/goto_dialog.dart';
 import 'package:pdf_flip_reader/l10n.dart';
@@ -25,7 +26,7 @@ class Pages extends ChangeNotifier implements PageImageSource {
 
 final pagesDir = Platform.environment['PAGES_DIR']!;
 final outDir = Platform.environment['OUT_DIR']!;
-const dpr = 2.5;
+final dpr = double.parse(Platform.environment['DPR'] ?? '2.5');
 final lang = Platform.environment['STORE_LANG'] ?? 'th';
 // Comma-separated font files used for the app UI in this language.
 final appFonts =
@@ -163,6 +164,8 @@ String recentsJson() {
 void main() {
   testWidgets('store screens', (tester) async {
     final pages = Pages();
+    // NO_EXIT=1 shows the app as on iOS, without its own Exit button.
+    if (Platform.environment['NO_EXIT'] == '1') Desktop.canQuit = false;
     await tester.runAsync(() async {
       final flutterRoot = Platform.environment['FLUTTER_ROOT'] ?? '/usr/local/flutter';
       await loadFont('AppFont', appFonts);
@@ -176,7 +179,10 @@ void main() {
     });
 
     // 1. Two-page spread, mid turn (landscape, as on a projector).
-    const land = Size(960, 432);
+    // Screen size in logical pixels (portrait); the landscape shots swap it.
+    final portW = double.parse(Platform.environment['SCREEN_W'] ?? '432');
+    final portH = double.parse(Platform.environment['SCREEN_H'] ?? '960');
+    final land = Size(portH, portW);
     await setSize(tester, land);
     await tester.pumpWidget(
       frame(
@@ -192,7 +198,7 @@ void main() {
     await capture(tester, 'shot1_two_page_flip');
 
     // 2. Single page portrait, turning from the top corner.
-    const port = Size(432, 960);
+    final port = Size(portW, portH);
     await setSize(tester, port);
     await tester.pumpWidget(
       frame(

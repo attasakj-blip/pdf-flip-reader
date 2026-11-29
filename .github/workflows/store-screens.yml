@@ -1,0 +1,57 @@
+name: App Store screenshots
+# Renders real app screens at iPhone 6.3" and iPad 13" sizes, adds captions,
+# and keeps the results on the "store-screens" branch.
+on:
+  push:
+    branches: ['claude/ios-store**']
+permissions:
+  contents: write
+jobs:
+  screens:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.41.6'
+          channel: stable
+      - name: Fonts and Pillow
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libraqm0
+          pip install --quiet pillow
+          mkdir -p "$RUNNER_TEMP/fonts" && cd "$RUNNER_TEMP/fonts"
+          base=https://raw.githubusercontent.com/google/fonts/main/ofl
+          curl -sfLO $base/kanit/Kanit-SemiBold.ttf
+          curl -sfLO $base/kanit/Kanit-Bold.ttf
+          curl -sfLO $base/sarabun/Sarabun-Regular.ttf
+          curl -sfL -o NotoSans-Regular.ttf "$base/notosans/NotoSans%5Bwdth,wght%5D.ttf"
+      - run: flutter pub get
+      - name: Render screens
+        env:
+          FONTS_DIR: ${{ runner.temp }}/fonts
+          PAGES_DIR: ${{ runner.temp }}/pages
+          STORE_LANG: en
+          NO_EXIT: '1'
+        run: |
+          python3 tools/make_pages.py en
+          for dev in iphone:402:874:3 ipad:1032:1376:2; do
+            IFS=: read name w h dpr <<< "$dev"
+            mkdir -p "$RUNNER_TEMP/raw_$name"
+            OUT_DIR="$RUNNER_TEMP/raw_$name" SCREEN_W=$w SCREEN_H=$h DPR=$dpr \
+              flutter test tools/store_screens_test.dart
+            python3 tools/make_app_store.py "$RUNNER_TEMP/raw_$name" "$RUNNER_TEMP/out" $name en
+          done
+          # In-app purchase review screenshot (iPad 13").
+          OUT_DIR="$RUNNER_TEMP/out" SCREEN_W=1032 SCREEN_H=1376 DPR=2 \
+            flutter test tools/paywall_shot_test.dart
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-store-screens
+          path: ${{ runner.temp }}/out
+      - name: Keep them on the store-screens branch
+        run: |
+          cd "$RUNNER_TEMP/out"
+          git init -q -b store-screens
+          git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
+          git add . && git commit -qm "App Store screenshots from ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" store-screens
